@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SU Vote">
+    <title>SU Vote | Login</title>
+    <link rel="stylesheet" href="/CSS/su.css"> <!-- Adjusted path -->
+</head>
+<body>
+    <main class="login-page-content">
+        <div class="container contact-content">
+            <div class="contact-layout">
+                <div class="contact-form-container">
+                    <h2>Login to Your Account</h2>
+
+                    <!-- Error Message Section -->
+                    <div id="error-message" style="color: red; display: none;"></div>
+
+                    <form action="/login/authenticate" method="POST" class="contact-form"> <!-- Updated action -->
+                        <div class="form-group">
+                            <label for="student-number">Student Number</label>
+                            <input type="text" id="student-number" name="studentNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h2>New to SU Vote?</h2>
+                    <p>Unlock exclusive features by logging in or creating a new account.</p>
+                    <p>By logging in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="META-INF/resources/JS/su.js"></script> <!-- Adjusted path -->
+
+    <!-- JavaScript to Show Error Messages -->
+    <script>
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        window.onload = function() {
+            const errorMessage = getQueryParam('error');
+            if (errorMessage) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = errorMessage;
+                errorDiv.style.display = 'block'; // Show the error
+            }
+        }
+    </script>
+
+    <!-- Dark Mode Toggle Script -->
+    <script>
+    (function() {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.id = 'darkModeToggle';
+        toggleBtn.title = 'Toggle dark mode';
+        toggleBtn.textContent = '🌙';
+        document.body.appendChild(toggleBtn);
+
+        // Load user preference
+        const isDark = localStorage.getItem('su_dark_mode') === 'true';
+        if (isDark) {
+            document.body.classList.add('dark-mode');
+            toggleBtn.textContent = '☀️';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const darkActive = document.body.classList.contains('dark-mode');
+            localStorage.setItem('su_dark_mode', darkActive);
+            toggleBtn.textContent = darkActive ? '☀️' : '🌙';
+        });
+    })();
+    </script>
+
+        <!-- Language Toggle Script -->
+        <script>
+            (function() {
+                const langBtn = document.createElement('button');
+                langBtn.id = 'langToggle';
+                langBtn.title = 'Change language';
+                langBtn.textContent = 'EN';
+                document.body.appendChild(langBtn);
+        
+                const translations = {
+                    'af': {
+                        'Vote For You, You, and You': 'Stem vir jouself, jouself, en jouself',
+                        'Choose your favourite event — every vote helps decide the winner.':
+                        'Kies jou gunsteling gebeurtenis — elke stem help om die wenner te bepaal.',
+                        'Cast your vote': 'Stem nou',
+                        'Student Council President': 'Studenteraadspresident',
+                        'Event of the Month': 'Geleentheid van die maand',
+                        'Lecturer of the Year': 'Dosent van die jaar',
+                        'Welcome to the chat! (simulated)': 'Welkom by die klets! (gesimuleer)',
+                        'I just voted — go team!': 'Ek het pas gestem — gaan span!',
+                        'Login to Your Account': 'Teken in by jou rekening',
+                        'Student Number': 'Studentenommer',
+                        'Password': 'Wagwoord',
+                        'Login': 'Teken in',
+                        'New to SU Vote?': 'Nuut by SU Vote?',
+                        'Unlock exclusive features by logging in or creating a new account.': 'Ontsluit eksklusiewe funksies deur in te teken of \'n nuwe rekening te skep.',
+                        'By logging in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.':
+                        'Deur aan te meld, stem jy in met ons <a href="#">Diensvoorwaardes</a> en <a href="#">Privaatheidsbeleid</a>.'
+                    }
+                };
+        
+                function setLanguage(lang) {
+                    // replace any elements marked with data-i18n keys
+                    const elems = document.querySelectorAll('[data-i18n]');
+                    elems.forEach(el => {
+                        const key = el.getAttribute('data-i18n');
+                        if (!key) return;
+                        if (lang === 'en') {
+                            el.innerHTML = el.dataset.default || el.innerHTML;
+                        } else {
+                            const trans = translations[lang] && translations[lang][key];
+                            if (trans) el.innerHTML = trans;
+                        }
+                    });
+                    localStorage.setItem('su_lang', lang);
+                    langBtn.textContent = lang.toUpperCase();
+                }
+        
+                // mark default texts for translation by adding data-i18n attributes
+                const mapping = {
+                    'Login to Your Account': 'Login to Your Account',
+                    'Student Number': 'Student Number',
+                    'Password': 'Password',
+                    'Login': 'Login',
+                    'New to SU Vote?': 'New to SU Vote?',
+                    'Unlock exclusive features by logging in or creating a new account.': 'Unlock exclusive features by logging in or creating a new account.',
+                    'By logging in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.': 'By logging in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.'
+                };
+        
+                Object.keys(mapping).forEach(key => {
+                    // find elements whose exact inner text matches the mapping value
+                    const xpath = "//*[normalize-space(.) = \"" + mapping[key].replace(/"/g, '\\"') + "\"]";
+                    const result = document.evaluate(xpath, document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+                    for (let i = 0; i < result.snapshotLength; i++) {
+                        const el = result.snapshotItem(i);
+                        el.setAttribute('data-i18n', key);
+                        el.dataset.default = el.innerHTML;
+                    }
+                });
+        
+                // add data-i18n for common controls by id/class
+                const studentLabel = document.querySelector('label[for="student-number"]');
+                if (studentLabel) {
+                    studentLabel.setAttribute('data-i18n', 'Student Number');
+                    studentLabel.dataset.default = studentLabel.innerHTML;
+                }
+                const passwordLabel = document.querySelector('label[for="password"]');
+                if (passwordLabel) {
+                    passwordLabel.setAttribute('data-i18n', 'Password');
+                    passwordLabel.dataset.default = passwordLabel.innerHTML;
+                }
+                const loginBtnEl = document.querySelector('.btn.btn-primary');
+                if (loginBtnEl) {
+                    loginBtnEl.setAttribute('data-i18n', 'Login');
+                    loginBtnEl.dataset.default = loginBtnEl.innerHTML;
+                }
+        
+                // initialize language from storage
+                const saved = localStorage.getItem('su_lang') || 'en';
+                setLanguage(saved);
+        
+                langBtn.addEventListener('click', () => {
+                    const next = (localStorage.getItem('su_lang') === 'af') ? 'en' : 'af';
+                    setLanguage(next);
+                });
+            })();
+        </script>
+    </body>
+    </html>
